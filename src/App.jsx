@@ -200,8 +200,9 @@ function HomePage() {
   return (
     <main className="page">
       <GlobalNitrogen />
-      <Nav />
-      <HubBackLink />
+      <header className="adsorptionTopbar">
+        <HubBackLink />
+        <Nav />
 
     <div className="languageSwitcher">
   <button
@@ -231,6 +232,7 @@ function HomePage() {
     EN
   </button>
 </div>
+      </header>
 
       <section id="intro" className="section hero heroFull">
   <NitrogenField />
