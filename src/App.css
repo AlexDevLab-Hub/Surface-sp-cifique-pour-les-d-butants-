@@ -47,6 +47,8 @@ body {
   text-decoration: none;
   font-size: 13px;
   padding: 8px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border-radius: 999px;
 }
 
@@ -2845,9 +2847,13 @@ body {
   scroll-margin-top: 90px;
 }
 
-@media (min-width: 981px) and (max-width: 1100px) {
-  .nav a[href="#nitrogen-cell"] {
-    padding-inline: 4px;
+@media (min-width: 981px) and (max-width: 1150px) {
+  .nav {
+    gap: 4px;
+  }
+
+  .nav a {
+    padding-inline: 7px;
   }
 }
 
@@ -3306,6 +3312,15 @@ body {
     background 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease;
+}
+
+.languageFlag {
+  display: block;
+  width: 18px;
+  height: 12px;
+  flex: 0 0 18px;
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .languageSwitcher button:hover {
