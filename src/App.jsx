@@ -1432,10 +1432,12 @@ function EquipementsPage() {
     <main className="page">
       <GlobalNitrogen />
 
-      <HubBackLink />
-      <Link className="backButton" to="/determinations">
-        {tr('← Retour')}
-      </Link>
+      <div className="lessonBackControls">
+        <HubBackLink />
+        <Link className="backButton" to="/determinations">
+          {tr('← Retour')}
+        </Link>
+      </div>
 
       <section className="section">
         <TextCard
@@ -1577,10 +1579,12 @@ function DeterminationsPage() {
     <main className="page">
       <GlobalNitrogen />
 
-      <HubBackLink />
-      <Link className="backButton" to="/adsorption">
-        {tr('← Retour')}
-      </Link>
+      <div className="lessonBackControls">
+        <HubBackLink />
+        <Link className="backButton" to="/adsorption">
+          {tr('← Retour')}
+        </Link>
+      </div>
 
       <section className="section">
         <TextCard
@@ -1700,7 +1704,7 @@ const desorptionPath =
       {type === 'bet' && (
   <path
     className="graphBetZone"
-    d="M62 142 C82 124, 106 114, 142 112"
+    d="M62 148.89331 C86.33773 120.15127, 113.0044 112, 142 112"
   />
 )}
 
