@@ -2791,7 +2791,7 @@ body {
   align-items: center;
   gap: 16px;
 
-  margin: -20px auto 60px;
+  margin: 24px auto 60px;
 }
 
 .journeyLabel {
@@ -3362,3 +3362,71 @@ body {
     font-size: 12px;
   }
 }
+
+
+/* Adsorption: keep all top controls on one shared baseline. */
+.adsorptionTopbar {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 160;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 12px;
+  pointer-events: none;
+}
+.adsorptionTopbar > .qpa-back-home,
+.adsorptionTopbar > .nav,
+.adsorptionTopbar > .languageSwitcher {
+  position: static;
+  inset: auto;
+  transform: none;
+  margin: 0;
+  height: 52px;
+  align-items: center;
+  pointer-events: auto;
+}
+.adsorptionTopbar > .qpa-back-home {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: nowrap;
+  justify-content: center;
+}
+.adsorptionTopbar > .nav {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.adsorptionTopbar > .nav::-webkit-scrollbar { display: none; }
+.adsorptionTopbar > .languageSwitcher {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+@media (min-width: 981px) and (max-width: 1300px) {
+  .adsorptionTopbar { left: 14px; right: 14px; column-gap: 8px; }
+  .adsorptionTopbar > .nav { gap: 2px; padding: 6px; }
+  .adsorptionTopbar > .nav a { font-size: 12px; padding: 8px 6px; }
+  .adsorptionTopbar > .qpa-back-home { font-size: 12px; padding: 8px 10px; }
+  .adsorptionTopbar > .languageSwitcher { gap: 4px; padding: 6px; }
+  .adsorptionTopbar > .languageSwitcher button { padding: 0 8px; min-width: 50px; }
+}
+@media (max-width: 980px) {
+  .adsorptionTopbar { top: 14px; left: 14px; right: 14px; gap: 8px; }
+  .adsorptionTopbar > .qpa-back-home,
+  .adsorptionTopbar > .languageSwitcher { height: 46px; }
+}
+@media (max-width: 360px) {
+  .adsorptionTopbar { left: 8px; right: 8px; gap: 5px; }
+  .adsorptionTopbar > .qpa-back-home { padding: 7px 8px; font-size: 11px; }
+  .adsorptionTopbar > .languageSwitcher { gap: 3px; padding: 4px; }
+  .adsorptionTopbar > .languageSwitcher button { min-width: 40px; padding: 0 5px; }
+}
+/* The journey section starts below the initial viewport, even with browser chrome. */
+.adsorptionTopbar ~ .heroFull { min-height: 100vh; min-height: 100dvh; }
