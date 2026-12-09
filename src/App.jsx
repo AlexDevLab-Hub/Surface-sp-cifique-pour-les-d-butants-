@@ -201,6 +201,7 @@ function HomePage() {
     <main className="page">
       <GlobalNitrogen />
       <Nav />
+      <HubBackLink />
 
     <div className="languageSwitcher">
   <button
@@ -235,7 +236,6 @@ function HomePage() {
   <NitrogenField />
 
   <div className="heroText heroTextWide">
-    <HubBackLink />
     <h1>{tr("Comprendre l'adsorption d'azote")}</h1>
     <p className="lead">
       {tr("Une bille peut sembler petite, mais révéler une surface interne immense grâce à sa porosité.")}
@@ -1430,12 +1430,12 @@ function EquipementsPage() {
     <main className="page">
       <GlobalNitrogen />
 
+      <HubBackLink />
       <Link className="backButton" to="/determinations">
         {tr('← Retour')}
       </Link>
 
       <section className="section">
-        <HubBackLink />
         <TextCard
           title={tr('Des équipements adaptés à chaque niveau de caractérisation.')}
         >
@@ -1575,12 +1575,12 @@ function DeterminationsPage() {
     <main className="page">
       <GlobalNitrogen />
 
+      <HubBackLink />
       <Link className="backButton" to="/adsorption">
         {tr('← Retour')}
       </Link>
 
       <section className="section">
-        <HubBackLink />
         <TextCard
           title={tr("Que peut-on déterminer avec une analyse d'adsorption à l'azote ?")}
         >
