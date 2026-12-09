@@ -1,0 +1,60 @@
+/* Hub styles are scoped: do not alter the adsorption presentation. */
+.qpa-hub {
+  --qpa-gap: clamp(10px, 1.6vw, 23px);
+  width: 100%; max-width: 1000px; margin: 0 auto;
+  padding: clamp(18px, 3vw, 38px);
+  min-height: 100svh; color: #f8fafc;
+  font-family: Inter, Arial, sans-serif;
+  display: flex; flex-direction: column; gap: var(--qpa-gap);
+}
+.qpa-hub-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 74px; }
+.qpa-hub-header h1 { margin: 0; color: #f8fafc; font-family: inherit; font-size: clamp(28px, 5vw, 62px); font-weight: 750; line-height: 1.1; letter-spacing: -.055em; }
+.qpa-hub-language { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; background: #080d1c; border: 1px solid #ffffff24; border-radius: 999px; padding: 4px; }
+.qpa-hub-language button { border: 1px solid transparent; border-radius: 999px; background: transparent; padding: 7px 10px; color: #cbd5e1; font: 700 12px/1.1 Inter,Arial,sans-serif; cursor: pointer; }
+.qpa-hub-language button[aria-pressed="true"] { background: #60a5fa2c; border-color: #60a5fa66; color: #fff; }
+.qpa-hub-language button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+.qpa-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--qpa-gap); }
+.qpa-tile { min-width: 0; position: relative; display: grid; grid-template-rows: auto minmax(0,1fr) 32px; gap: 7px; height: clamp(220px, 31vw, 340px); padding: 13px 15px 10px; border: 1.5px solid var(--qpa-tile-color); border-radius: clamp(18px, 2.8vw, 32px); text-decoration: none; color: #f8fafc; background: radial-gradient(ellipse at 50% 58%, color-mix(in srgb,var(--qpa-tile-color) 12%,transparent), transparent 68%), linear-gradient(155deg,#172438,#0a1422 68%); box-shadow: 0 0 20px color-mix(in srgb,var(--qpa-tile-color) 22%,transparent),inset 0 0 18px color-mix(in srgb,var(--qpa-tile-color) 10%,transparent); overflow: hidden; transition: transform .24s ease, box-shadow .24s ease; }
+.qpa-tile-heading { display: grid; grid-template-rows: minmax(42px,auto) 4px; align-items: center; justify-items: center; gap: 6px; min-width: 0; }
+.qpa-tile h2 { margin: 0; text-align: center; color: inherit; font-family: inherit; font-size: clamp(16px, 2.65vw, 33px); font-weight: 750; letter-spacing: -.035em; line-height: 1.05; max-width: 100%; overflow-wrap: anywhere; }
+.qpa-tile-rule { width: 38%; height: 4px; border-radius: 999px; background: var(--qpa-tile-color); }
+.qpa-tile-visual { position: relative; display: grid; place-items: center; min-height: 0; min-width: 0; }
+.qpa-tile-visual svg { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-height: 0; overflow: hidden; }
+.qpa-tile-status-space { display: grid; place-items: center; min-width: 0; }
+.qpa-tile-status { white-space: nowrap; padding: 5px 15px; border-radius: 999px; background: #334253; color: #bdc9d6; font-size: clamp(12px,1.55vw,19px); line-height: 1.15; font-weight: 650; }
+.qpa-upcoming { border-color: #536378; box-shadow: none; background: linear-gradient(155deg,#172333,#101925); color: #a7b5c5; cursor: default; }
+.qpa-upcoming .qpa-tile-rule { background: #748497; }
+.qpa-upcoming .qpa-tile-visual svg { opacity: .68; filter: grayscale(1) sepia(.12) hue-rotate(155deg) saturate(.6); }
+.qpa-upcoming .accentGlow { display: none; }
+.qpa-available:hover,.qpa-available:focus-visible { transform: translateY(-3px); box-shadow: 0 0 30px color-mix(in srgb,var(--qpa-tile-color) 45%,transparent), inset 0 0 20px color-mix(in srgb,var(--qpa-tile-color) 15%,transparent); }
+.qpa-available:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.qpa-available:is(:hover,:focus-visible) .hub-nitrogen-dots { animation: qpa-molecule-drift 1.8s ease-in-out infinite alternate; }
+@keyframes qpa-molecule-drift { to { transform: translateY(-5px); filter: brightness(1.25); } }
+.qpa-available:is(:hover,:focus-visible) .pour,.qpa-available:is(:hover,:focus-visible) .plasmaGlow,.qpa-available:is(:hover,:focus-visible) .wave,.qpa-available:is(:hover,:focus-visible) .vibration { animation: qpa-glow 1.5s ease-in-out infinite alternate; }
+@keyframes qpa-glow { to { opacity:.62; filter:brightness(1.2); } }
+.qpa-available:is(:hover,:focus-visible) .trace { animation: qpa-molecule-drift 1.8s ease-in-out infinite alternate; }
+.qpa-available:is(:hover,:focus-visible) .drop { animation: qpa-drop 1.5s ease-in infinite; }
+@keyframes qpa-drop { 0% { transform:translateY(-3px); opacity:0; } 16%,78% { opacity:1; } 100% { transform:translateY(17px); opacity:0; } }
+.qpa-available:is(:hover,:focus-visible) .vessel { animation: qpa-vibrate .11s ease-in-out infinite alternate; }
+@keyframes qpa-vibrate { to { transform:translateY(-2px); } }
+.qpa-available:is(:hover,:focus-visible) .containers { filter:brightness(1.09); }
+.qpa-back-home { position: relative; z-index: 5; margin: 16px auto 0; display: inline-flex; align-items:center; gap:8px; border-radius:999px; padding:10px 18px; border:1px solid #60a5fa55; background:#0f172a; color:#dbeafe; text-decoration:none; font-size:14px; font-weight:700; }
+.qpa-back-home:hover,.qpa-back-home:focus-visible { background:#1e3554; outline:2px solid #60a5fa; outline-offset:3px; }
+@media (min-width: 650px) and (orientation: portrait) {
+  .qpa-hub { max-width: min(94vw, 900px); min-height:100svh; }
+  .qpa-hub-grid { flex: 1; grid-template-rows: repeat(5,minmax(225px,1fr)); }
+  .qpa-tile { height: auto; min-height:225px; }
+}
+@media (max-width: 600px) {
+  .qpa-hub { padding: 14px; }
+  .qpa-hub-header { min-height:82px; flex-direction:column; gap:10px; }
+  .qpa-hub-language { position:static; transform:none; }
+  .qpa-tile { padding:10px 8px 7px; height:clamp(195px,66vw,300px); grid-template-rows:auto minmax(0,1fr) 25px; gap:4px; }
+  .qpa-tile-heading { grid-template-rows:minmax(34px,auto) 3px; gap:4px; }
+  .qpa-tile h2 { font-size:clamp(13px,3.8vw,21px); }
+  .qpa-tile-rule { height:3px; }
+  .qpa-tile-status { font-size:clamp(10px,2.7vw,14px); padding:4px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qpa-hub * { animation:none!important; transition:none!important; }
+}
