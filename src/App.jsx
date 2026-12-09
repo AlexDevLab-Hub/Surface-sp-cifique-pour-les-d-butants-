@@ -2,6 +2,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import './App.css'
+import HubPage from './hub/HubPage.jsx'
 
 const translations = {
   "en": {
@@ -179,6 +180,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    document.title = pathname === '/' ? 'QPA Learning' : "Comprendre l'adsorption d'azote"
   }, [pathname])
 
   return null
@@ -233,6 +235,7 @@ function HomePage() {
   <NitrogenField />
 
   <div className="heroText heroTextWide">
+    <HubBackLink />
     <h1>{tr("Comprendre l'adsorption d'azote")}</h1>
     <p className="lead">
       {tr("Une bille peut sembler petite, mais révéler une surface interne immense grâce à sa porosité.")}
@@ -246,7 +249,7 @@ function HomePage() {
   </span>
 
   <div className="journeyLinks">
-    <Link to="/" className="journeyLink active">
+    <Link to="/adsorption" className="journeyLink active">
       {tr('Adsorption')}
     </Link>
 
@@ -374,13 +377,24 @@ function HomePage() {
   )
 }
 
+function HubRoute() {
+  const { language, setLanguage } = useLanguage()
+  return <HubPage language={language} setLanguage={setLanguage} />
+}
+
+function HubBackLink() {
+  const { language } = useLanguage()
+  return <Link className="qpa-back-home" to="/">{language === 'en' ? '← Back to hub' : '← Retour au HUB'}</Link>
+}
+
 function App() {
   return (
     <LanguageProvider>
       <ScrollToTop />
 
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HubRoute />} />
+        <Route path="/adsorption" element={<HomePage />} />
         <Route path="/determinations" element={<DeterminationsPage />} />
         <Route path="/equipements" element={<EquipementsPage />} />
       </Routes>
@@ -1421,6 +1435,7 @@ function EquipementsPage() {
       </Link>
 
       <section className="section">
+        <HubBackLink />
         <TextCard
           title={tr('Des équipements adaptés à chaque niveau de caractérisation.')}
         >
@@ -1560,11 +1575,12 @@ function DeterminationsPage() {
     <main className="page">
       <GlobalNitrogen />
 
-      <Link className="backButton" to="/">
+      <Link className="backButton" to="/adsorption">
         {tr('← Retour')}
       </Link>
 
       <section className="section">
+        <HubBackLink />
         <TextCard
           title={tr("Que peut-on déterminer avec une analyse d'adsorption à l'azote ?")}
         >
